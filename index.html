@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-ICDP 研究簡報｜38 年的資料，等一個新名字</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F7F1;
+  --ink:#14231C;
+  --pine:#1E4D3F;
+  --leaf:#5FA92C;
+  --leaf-soft:#E8F2DC;
+  --amber:#D9930D;
+  --amber-soft:#FBF0DA;
+  --grey:#75807A;
+  --line:#DDE2D8;
+  --card:#FFFFFF;
+  --serif:'Noto Serif TC',serif;
+  --sans:'Noto Sans TC',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+.mono{font-family:var(--mono);}
+a{color:var(--pine);}
+
+/* ---------- chips: 事實/推測 標記系統 ---------- */
+.chip{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;padding:2px 9px;border-radius:100px;vertical-align:2px;margin-left:6px;white-space:nowrap;}
+.chip.fact{background:var(--leaf-soft);color:#3B7213;border:1px solid #BFDCA0;}
+.chip.guess{background:var(--amber-soft);color:#9A6605;border:1px solid #ECD5A2;}
+
+/* ---------- hero ---------- */
+header{background:var(--pine);color:#EFF5EC;position:relative;overflow:hidden;}
+header .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding-top:88px;padding-bottom:88px;}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:#9CC97E;text-transform:uppercase;margin-bottom:22px;}
+h1{font-family:var(--serif);font-weight:900;font-size:clamp(34px,5.4vw,56px);line-height:1.28;letter-spacing:.01em;margin-bottom:22px;}
+h1 .hl{color:#A5D877;}
+.lede{font-size:17px;line-height:2;color:#C9D8C6;max-width:34em;}
+.hero-hex{width:100%;max-width:380px;justify-self:center;}
+.hero-hex .face{transition:opacity .35s ease;cursor:default;}
+.hero-hex:hover .face{opacity:.35;}
+.hero-hex .face:hover{opacity:1;}
+.hero-note{grid-column:1/-1;font-family:var(--mono);font-size:12px;color:#8FAF8C;letter-spacing:.05em;margin-top:8px;}
+
+/* ---------- legend ---------- */
+.legend{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 26px;margin:-38px auto 0;position:relative;z-index:2;max-width:960px;display:flex;gap:28px;flex-wrap:wrap;align-items:center;box-shadow:0 10px 30px rgba(20,35,28,.08);}
+.legend p{font-size:14px;color:var(--grey);}
+
+/* ---------- sections ---------- */
+section{padding:76px 0 30px;}
+.file-tag{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.file-tag .hexnum{width:44px;height:50px;flex:none;}
+.file-tag .k{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--grey);}
+h2{font-family:var(--serif);font-weight:900;font-size:clamp(26px,3.6vw,36px);line-height:1.4;margin-bottom:10px;}
+.sub{font-size:16px;color:var(--grey);max-width:44em;margin-bottom:34px;}
+h3{font-family:var(--serif);font-weight:700;font-size:20px;margin:38px 0 12px;}
+p+p{margin-top:14px;}
+.prose{max-width:44em;}
+strong{color:var(--pine);}
+
+/* ---------- cards & grids ---------- */
+.grid{display:grid;gap:16px;}
+.g2{grid-template-columns:1fr 1fr;}
+.g3{grid-template-columns:repeat(3,1fr);}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;}
+.card h4{font-family:var(--serif);font-size:17px;font-weight:700;margin-bottom:8px;}
+.card p{font-size:14.5px;line-height:1.9;color:#3C4A42;}
+.stat{font-family:var(--mono);font-weight:600;font-size:30px;color:var(--pine);line-height:1.2;}
+.stat small{font-size:13px;color:var(--grey);font-weight:400;display:block;margin-top:6px;letter-spacing:.03em;}
+.factsgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0;}
+.factsgrid .card{padding:18px;}
+
+/* ---------- quote ---------- */
+.quote{border-left:4px solid var(--leaf);background:var(--leaf-soft);border-radius:0 10px 10px 0;padding:26px 30px;margin:30px 0;}
+.quote p{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.9;color:var(--pine);}
+.quote cite{display:block;font-family:var(--mono);font-size:12px;color:var(--grey);margin-top:12px;font-style:normal;letter-spacing:.05em;}
+
+/* ---------- figure ---------- */
+figure{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 26px 20px;margin:32px 0;}
+figcaption{font-family:var(--mono);font-size:12px;color:var(--grey);margin-top:14px;letter-spacing:.04em;line-height:1.8;}
+figure svg{width:100%;height:auto;display:block;}
+
+/* ---------- dark panel ---------- */
+.dark{background:var(--pine);color:#E4EEE0;border-radius:14px;padding:40px 38px;margin:40px 0;}
+.dark h3{color:#fff;margin-top:0;}
+.dark p{color:#C9D8C6;}
+.dark strong{color:#A5D877;}
+.dark .chip.fact{background:rgba(165,216,119,.15);color:#A5D877;border-color:rgba(165,216,119,.4);}
+.dark .chip.guess{background:rgba(233,178,77,.15);color:#E9B24D;border-color:rgba(233,178,77,.4);}
+
+/* ---------- caveats & sources ---------- */
+.caveat{background:var(--amber-soft);border:1px solid #ECD5A2;border-radius:12px;padding:30px;margin:40px 0;}
+.caveat h3{margin-top:0;color:#7A5104;}
+.caveat li{font-size:14.5px;line-height:1.9;margin:10px 0 10px 1.2em;color:#5B430E;}
+.sources{font-size:13px;color:var(--grey);line-height:2;border-top:1px solid var(--line);padding-top:26px;margin-top:50px;}
+.sources li{margin-left:1.3em;}
+
+footer{padding:50px 0 70px;color:var(--grey);font-size:13px;font-family:var(--mono);letter-spacing:.05em;}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.on{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+  html{scroll-behavior:auto;}
+}
+@media (max-width:800px){
+  header .wrap{grid-template-columns:1fr;}
+  .g2,.g3{grid-template-columns:1fr;}
+  .factsgrid{grid-template-columns:1fr 1fr;}
+  .legend{margin-left:16px;margin-right:16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Research Brief · 2026.07 · E-ICDP</div>
+      <h1>38 年的資料，<br>在等一個<span class="hl">新名字</span></h1>
+      <p class="lede">一間 60 人的台北公司，握著台灣唯一追蹤了 38 年的消費者資料庫。全球市調業的錢，正從「做研究的人」流向「養資料的資產」。這份筆記用三家公司——東方線上、GMO、Kantar——把這條價值遷移線畫出來，並在終點推導出一個概念：<strong style="color:#A5D877">E-ICDP，東方消費者數位分身</strong>。</p>
+    </div>
+    <svg class="hero-hex" viewBox="0 0 360 400" role="img" aria-label="E-ICP 知行合一六面體：人口統計、心理特質、興趣活動、常去場所、媒體接觸、商品消費">
+      <!-- hexagon cube: six rhombus faces -->
+      <g stroke="#123528" stroke-width="2">
+        <g class="face"><polygon points="180,40 288,102 180,164 72,102" fill="#A5D877"/><text x="180" y="108" text-anchor="middle" font-family="Noto Sans TC" font-size="15" font-weight="700" fill="#14231C">是哪些人</text></g>
+        <g class="face"><polygon points="288,102 288,226 180,288 180,164" fill="#7FBF56"/><text x="234" y="196" text-anchor="middle" font-family="Noto Sans TC" font-size="15" font-weight="700" fill="#0E2418">想什麼</text></g>
+        <g class="face"><polygon points="180,164 180,288 72,226 72,102" fill="#5C9E3B"/><text x="126" y="196" text-anchor="middle" font-family="Noto Sans TC" font-size="15" font-weight="700" fill="#0E2418">去哪裡</text></g>
+        <g class="face"><polygon points="72,226 180,288 180,360 72,298" fill="#3E7A2E" opacity=".95"/><text x="126" y="298" text-anchor="middle" font-family="Noto Sans TC" font-size="14" font-weight="700" fill="#DCEFCB">買什麼</text></g>
+        <g class="face"><polygon points="288,226 288,298 180,360 180,288" fill="#2C5F2D" opacity=".95"/><text x="234" y="298" text-anchor="middle" font-family="Noto Sans TC" font-size="14" font-weight="700" fill="#DCEFCB">看什麼</text></g>
+      </g>
+      <text x="180" y="392" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" letter-spacing="2" fill="#8FAF8C">E-ICP · 1988–2026 · 知行合一</text>
+    </svg>
+    <div class="hero-note">▲ 東方線上 E-ICP 資料庫的六面體研究架構（依原圖重繪）——它同時也是一張「數位分身」的規格書。</div>
+  </div>
+</header>
+
+<div class="legend reveal">
+  <span class="chip fact">查證事實</span><p>有公開來源可以查核的敘述。</p>
+  <span class="chip guess">推測分析</span><p>由事實推導、但屬於本簡報自己的判斷。</p>
+</div>
+
+<!-- ================= 檔案 01 ================= -->
+<section class="wrap reveal">
+  <div class="file-tag">
+    <svg class="hexnum" viewBox="0 0 44 50"><polygon points="22,2 42,14 42,38 22,48 2,38 2,14" fill="none" stroke="#5FA92C" stroke-width="2"/><text x="22" y="31" text-anchor="middle" font-family="IBM Plex Mono" font-size="15" font-weight="600" fill="#1E4D3F">01</text></svg>
+    <span class="k">檔案 01 · 主角</span>
+  </div>
+  <h2>東方線上：一間小公司，一份大資產</h2>
+  <p class="sub">先認識主角。它不大，但它手上的東西，台灣沒有第二份。</p>
+
+  <div class="factsgrid">
+    <div class="card"><div class="stat">2000<small>成立年（E-ICP 調查始於 1988）</small></div></div>
+    <div class="card"><div class="stat">60 人<small>員工規模，台北信義路</small></div></div>
+    <div class="card"><div class="stat">4,569 萬<small>實收資本額（新台幣）</small></div></div>
+    <div class="card"><div class="stat">38 年<small>不中斷的年度消費者調查</small></div></div>
+  </div>
+
+  <div class="prose">
+    <p>東方線上（Eastern Online）由趨勢專家<strong>詹宏志</strong>（董事長）與<strong>蔡鴻賢</strong>（執行長）創立，是台灣本土最大的消費者研究公司。<span class="chip fact">查證事實</span>核心資產是 <strong>E-ICP 東方消費者行銷資料庫</strong>：自 1988 年起、每年不中斷地調查 13–74 歲台灣民眾的生活型態與消費行為，樣本結構與台灣母體相符。在行銷圈，「E-ICP」幾乎就是這家公司的名字。</p>
+    <p>它不只有問卷。集團手上共有五種資料引擎：E-ICP 資料庫、線上調查平台（子公司東方快線，與日本 Macromill 集團旗下的韓國 embrain 合資）、<strong>電子發票銷售資料庫</strong>（消費者實際買了什麼）、社群輿情資料庫、房地產估價資料庫。<span class="chip fact">查證事實</span>「說的」和「做的」兩種資料都在同一個屋簷下——記住這件事，檔案 05 會用到。</p>
+  </div>
+
+  <div class="quote">
+    <p>「行銷界對消費人群研究的主需求不會變，變的是數據呈現的型態。結合其他數據資料庫、加大分析運用範圍，是 E-ICP 的下一步。」</p>
+    <cite>—— 蘇湘婷，東方線上總監、E-ICP／發票／輿情三大資料庫負責人（《天下》專訪，語句摘要）</cite>
+  </div>
+  <p class="prose">她描述了目的地，只是沒說出交通工具的名字。<span class="chip guess">推測分析</span>這份簡報接下來要證明：她說的那個未來，國際上已經有名字了。</p>
+</section>
+
+<!-- ================= 檔案 02 ================= -->
+<section class="wrap reveal">
+  <div class="file-tag">
+    <svg class="hexnum" viewBox="0 0 44 50"><polygon points="22,2 42,14 42,38 22,48 2,38 2,14" fill="none" stroke="#5FA92C" stroke-width="2"/><text x="22" y="31" text-anchor="middle" font-family="IBM Plex Mono" font-size="15" font-weight="600" fill="#1E4D3F">02</text></svg>
+    <span class="k">檔案 02 · 產業結構</span>
+  </div>
+  <h2>市調業只有兩種生意：賣工時，或賣資產</h2>
+  <p class="sub">全球「洞察產業」一年 1,530 億美元、還在成長。<span class="chip fact">查證事實</span>但錢分成兩種賺法，命運完全不同。</p>
+
+  <figure>
+    <svg viewBox="0 0 900 330" role="img" aria-label="勞務生意與資產生意的比較圖">
+      <!-- left: labor -->
+      <rect x="20" y="20" width="410" height="290" rx="12" fill="#F1F3EC" stroke="#DDE2D8"/>
+      <text x="225" y="58" text-anchor="middle" font-family="Noto Serif TC" font-size="20" font-weight="900" fill="#14231C">專案生意：賣工時</text>
+      <!-- person + clock -->
+      <circle cx="150" cy="130" r="22" fill="none" stroke="#75807A" stroke-width="3"/>
+      <path d="M115 195 q35 -40 70 0" fill="none" stroke="#75807A" stroke-width="3"/>
+      <circle cx="280" cy="150" r="34" fill="none" stroke="#75807A" stroke-width="3"/>
+      <line x1="280" y1="150" x2="280" y2="128" stroke="#75807A" stroke-width="3"/>
+      <line x1="280" y1="150" x2="298" y2="158" stroke="#75807A" stroke-width="3"/>
+      <text x="225" y="245" text-anchor="middle" font-family="Noto Sans TC" font-size="14" fill="#3C4A42">接一案、做一案、結一案</text>
+      <text x="225" y="272" text-anchor="middle" font-family="Noto Sans TC" font-size="14" fill="#3C4A42">想多賺 → 只能多請人</text>
+      <!-- right: asset -->
+      <rect x="470" y="20" width="410" height="290" rx="12" fill="#E8F2DC" stroke="#BFDCA0"/>
+      <text x="675" y="58" text-anchor="middle" font-family="Noto Serif TC" font-size="20" font-weight="900" fill="#1E4D3F">資產生意：賣資料</text>
+      <!-- database cylinder -->
+      <ellipse cx="600" cy="110" rx="55" ry="16" fill="#5FA92C" opacity=".85"/>
+      <rect x="545" y="110" width="110" height="70" fill="#5FA92C" opacity=".55"/>
+      <ellipse cx="600" cy="180" rx="55" ry="16" fill="#5FA92C" opacity=".85"/>
+      <!-- arrows to many clients -->
+      <g stroke="#1E4D3F" stroke-width="2.5" fill="none">
+        <path d="M665 120 q60 -25 105 -18"/><path d="M665 145 q60 0 105 0"/><path d="M665 170 q60 25 105 18"/>
+      </g>
+      <g font-family="IBM Plex Mono" font-size="12" fill="#1E4D3F">
+        <text x="782" y="106">客戶 A ↻</text><text x="782" y="150">客戶 B ↻</text><text x="782" y="193">客戶 C ↻</text>
+      </g>
+      <text x="675" y="245" text-anchor="middle" font-family="Noto Sans TC" font-size="14" fill="#1E4D3F">養一次資料，賣很多次、年年續訂</text>
+      <text x="675" y="272" text-anchor="middle" font-family="Noto Sans TC" font-size="14" fill="#1E4D3F">資料越老越值錢，後進者追不上</text>
+    </svg>
+    <figcaption>圖 2｜同一個行業的兩種賺法。全球市調本業約 540 億美元中，65% 仍是專案型服務、29% 是訂閱與軟體——但成長最快的一直是後者。（ESOMAR 2024/2025）</figcaption>
+  </figure>
+
+  <p class="prose">用白話講：<strong>專案生意賺辛苦錢</strong>——這個月結案，下個月從零開始；<strong>資產生意賺睡覺錢</strong>——同一份 panel 資料授權給幾十個客戶，成本花一次、收入收很多年。而「二十年的趨勢線」是後進者花再多錢也買不到的東西。東方線上是兩種生意的混合體：專案調查是前者，E-ICP、發票、輿情資料庫是後者。<span class="chip guess">推測分析</span>它真正的價值錨，在後者。</p>
+</section>
+
+<!-- ================= 檔案 03 ================= -->
+<section class="wrap reveal">
+  <div class="file-tag">
+    <svg class="hexnum" viewBox="0 0 44 50"><polygon points="22,2 42,14 42,38 22,48 2,38 2,14" fill="none" stroke="#5FA92C" stroke-width="2"/><text x="22" y="31" text-anchor="middle" font-family="IBM Plex Mono" font-size="15" font-weight="600" fill="#1E4D3F">03</text></svg>
+    <span class="k">檔案 03 · 跟著錢走</span>
+  </div>
+  <h2>五年交易史：市場已經投完票了</h2>
+  <p class="sub">不聽公司怎麼說，看錢怎麼流。私募基金——全世界最精明的一批錢——過去五年做了同一件事：買下市調巨頭、拆開、把「資產」單獨標高價。要看懂這場牌局，先認識牌桌上的每一個玩家。</p>
+
+  <h3>牌桌上的玩家：賣方、買方、籌碼</h3>
+  <div class="grid g3">
+    <div class="card">
+      <h4>WPP｜想下車的老東家</h4>
+      <p>總部倫敦，全球最大廣告傳播集團之一，旗下是奧美、偉門等廣告公司的母體。Kantar 本來是它的市調部門（1992 年成立的傘型品牌）。2018 年 WPP 陷入營收連跌、市值蒸發，新任執行長的藥方是「賣掉非核心、還債、聚焦廣告本業」——Kantar 成了它史上最大的一筆出售。<span class="chip fact">查證事實</span></p>
+      <p style="margin-top:8px"><strong>訊號：</strong>廣告集團自己判定「研究服務」不再是核心資產——勞務折價從這裡開始。</p>
+    </div>
+    <div class="card">
+      <h4>Bain Capital｜拆解 Kantar 的手</h4>
+      <p>波士頓起家的私募基金（Private Equity）。私募基金的商業模式用一句話講：<strong>借錢買下公司 → 持有幾年把價值做大 → 賣掉變現</strong>。2019 年 Bain 擊敗 Apollo、Vista 等對手，以 40 億美元估值買下 Kantar 六成股權，WPP 留四成。Bain 當時明說：會投資技術、也會靠併購讓它成長。<span class="chip fact">查證事實</span></p>
+      <p style="margin-top:8px"><strong>訊號：</strong>財務買家進場，代表他們算過——這公司拆開賣，比整包值錢。</p>
+    </div>
+    <div class="card">
+      <h4>Nielsen｜被拆成兩半的百年老店</h4>
+      <p>市調業的活化石：1923 年創立、發明了「收視率」這個概念（此句為背景知識，未逐項查證）。2021 年它把自己拆成兩半：媒體測量（收視率）留下，<strong>消費者資料事業（Global Connect）以 27 億美元賣給私募基金 Advent</strong>，改名 NIQ。<span class="chip fact">查證事實</span></p>
+      <p style="margin-top:8px"><strong>訊號：</strong>連百年老店都認定：媒體測量和消費者資料是兩種生意，該分開定價。</p>
+    </div>
+    <div class="card">
+      <h4>Advent＋KKR｜養大 NIQ 的錢</h4>
+      <p>Advent：管理規模約 880 億美元的私募巨頭，找來前 TransUnion（美國三大信用資料公司之一）執行長 James Peck 操盤——注意這個人選：<strong>信用資料公司就是「資產生意」的原型</strong>，找他來，意圖寫在臉上。KKR：華爾街最老牌的併購基金之一，原本是 GfK 的股東，合併後成為 NIQ 小股東（上市後約 10%，Advent 保留約 52%）。<span class="chip fact">查證事實</span></p>
+    </div>
+    <div class="card">
+      <h4>GfK｜被吃掉的德國冠軍</h4>
+      <p>德國最大市調機構，1934 年創立（背景知識），強項是消費性電子與耐久財的零售銷售數據。KKR 入主後於 2023 年併入 NIQ——兩家零售測量巨頭合體，覆蓋 90 多國、九成以上世界人口。<span class="chip fact">查證事實</span></p>
+      <p style="margin-top:8px"><strong>訊號：</strong>資料資產有規模經濟——panel 合併後覆蓋率變大、對客戶的定價權變強，所以資產會走向集中。</p>
+    </div>
+    <div class="card">
+      <h4>H.I.G.＋Numerator｜配角，但戲份關鍵</h4>
+      <p>H.I.G. Capital：2025 年 1 月以 10 億美元買走 Kantar 的媒體部門（含英國電視收視率系統，占 Kantar 營收約 15%）。Numerator：芝加哥的新型消費者情報公司，靠 App 掃描發票收據追蹤購買行為，2021 年被 Kantar 買下——同月與 Worldpanel 合併成一家追蹤 50 市場、近 50 億消費者、管理 1.7 億 panel 成員的資料公司，合併後以 Numerator 為品牌營運。<span class="chip fact">查證事實</span></p>
+      <p style="margin-top:8px"><strong>訊號：</strong>注意 Numerator 的方法——掃發票。跟東方線上的電子發票資料庫，是同一條思路。</p>
+    </div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 900 300" role="img" aria-label="2019 到 2026 年市調業重大交易時間軸">
+      <line x1="40" y1="150" x2="860" y2="150" stroke="#DDE2D8" stroke-width="3"/>
+      <g font-family="IBM Plex Mono" font-size="12" fill="#75807A" text-anchor="middle">
+        <text x="90" y="180">2019</text><text x="290" y="180">2021</text><text x="450" y="180">2023</text><text x="610" y="180">2025.01</text><text x="760" y="180">2025–26</text>
+      </g>
+      <g text-anchor="middle">
+        <circle cx="90" cy="150" r="7" fill="#1E4D3F"/>
+        <text x="90" y="100" font-family="Noto Sans TC" font-size="13" font-weight="700" fill="#14231C">Bain 買下 Kantar 60%</text>
+        <text x="90" y="122" font-family="IBM Plex Mono" font-size="13" fill="#1E4D3F">估值 $40 億</text>
+        <circle cx="290" cy="150" r="7" fill="#1E4D3F"/>
+        <text x="290" y="212" font-family="Noto Sans TC" font-size="13" font-weight="700" fill="#14231C">Nielsen 資料部門賣給 Advent</text>
+        <text x="290" y="234" font-family="IBM Plex Mono" font-size="13" fill="#1E4D3F">$27 億 → 更名 NIQ</text>
+        <circle cx="450" cy="150" r="7" fill="#1E4D3F"/>
+        <text x="450" y="100" font-family="Noto Sans TC" font-size="13" font-weight="700" fill="#14231C">NIQ 併德國 GfK</text>
+        <circle cx="610" cy="150" r="7" fill="#1E4D3F"/>
+        <text x="610" y="212" font-family="Noto Sans TC" font-size="13" font-weight="700" fill="#14231C">Kantar 賣掉媒體部門 $10 億</text>
+        <text x="610" y="234" font-family="Noto Sans TC" font-size="13" fill="#3C4A42">同月合併 Worldpanel＋Numerator</text>
+        <circle cx="760" cy="150" r="9" fill="#D9930D"/>
+        <text x="760" y="82" font-family="Noto Sans TC" font-size="13" font-weight="700" fill="#7A5104">NIQ 上市 EV $95 億</text>
+        <text x="760" y="104" font-family="Noto Sans TC" font-size="13" font-weight="700" fill="#7A5104">Worldpanel 求售 $65 億</text>
+        <text x="760" y="126" font-family="IBM Plex Mono" font-size="12" fill="#9A6605">（傳聞價）</text>
+      </g>
+    </svg>
+    <figcaption>圖 3｜2019–2026 主要交易鏈。Kantar：WPP → Bain（2019）→ 分拆出售中。Nielsen：拆出資料部門 → Advent（2021）→ 併 GfK（2023）→ 2025 年 7 月紐約上市。<span class="chip fact">查證事實</span></figcaption>
+  </figure>
+
+  <h3>交易鏈一：Kantar 的拆解全紀錄——「整包 40 億，零件 76 億起跳」</h3>
+  <div class="prose">
+    <p><strong>2018，起點。</strong>WPP 董事會批准出售 Kantar，聘高盛找買家，當時估值僅約 35 億英鎊。賣的理由跟研究品質無關——純粹是母公司缺錢、要還債。<span class="chip fact">查證事實</span></p>
+    <p><strong>2019，成交。</strong>Bain 以 40 億美元估值（8.2 倍 EBITDA——白話：一年賺的現金乘以 8.2 倍）買下六成。這個倍數是「成熟、低成長服務業」的行情價。此時的 Kantar 是個大雜燴：品牌追蹤、廣告測試、媒體收視率、消費者 panel 全混在一起。<span class="chip fact">查證事實</span></p>
+    <p><strong>2019–2024，整理庫存。</strong>Bain 做的第一件事不是成長，是分類：哪些是勞務、哪些是資產。2021 年買進 Numerator（發票掃描資料），補強資產端——虧錢的時候還在買資料公司，方向感很清楚。</p>
+    <p><strong>2025 年 1 月，同一個月做兩件事，方向相反。</strong>賣：媒體測量部門以 10 億美元讓給 H.I.G.（勞務與基礎設施性質，成長有限）。合：Numerator 與 Worldpanel 合併成純資料公司。一手出清勞務、一手集中資產——這不是巧合，是策略的完整句子。<span class="chip fact">查證事實</span></p>
+    <p><strong>2025–2026，收割。</strong>原定整體上市，因 IPO 市場疲弱放棄，改為分部門出售；其中 Worldpanel 資料部門的求售價碼，金融時報報導為 65 億美元——單一零件，超過七年前整台車的價格。<span class="chip fact">查證事實</span>算一下零件總價：媒體 10 億（已成交）＋ Worldpanel 65 億（求售價）＝ 75 億起跳，還沒算品牌追蹤等其餘業務。<strong>拆解溢價將近一倍——這就是市場幫「勞務」和「資產」分開標價後的價差。</strong><span class="chip guess">推測分析</span></p>
+  </div>
+
+  <h3>交易鏈二：Nielsen → NIQ——「一場拿資料資產做實驗的公開定價」</h3>
+  <div class="prose">
+    <p><strong>2021，拆半。</strong>Nielsen 把消費者資料事業（Global Connect）以 27 億美元賣給 Advent。Advent 找來信用資料業出身的 James Peck 當操盤手——信用資料（TransUnion、Experian 那種公司）是全世界最純的「資產生意」：資料庫養好，年年收訂閱費。把這種人放進市調公司，等於宣告轉型藍圖。<span class="chip fact">查證事實</span></p>
+    <p><strong>2023，併大。</strong>吃下 KKR 手上的德國 GfK，兩家零售測量網合體：覆蓋 90 多國、約 23,000 家客戶，包括可口可樂、沃爾瑪、Sony。同時四年內砸約 4 億美元建 AI 能力，推出雲端平台。<span class="chip fact">查證事實</span></p>
+    <p><strong>2025 年 7 月，公開定價。</strong>紐約上市，定價 21 美元（區間 20–24 的低端），募 11 億美元；含債企業價值 95 億美元，等於 12.3 倍 EBITDA——比 2019 年 Kantar 的 8.2 倍高出五成。市場給「純資料故事」的溢價，白紙黑字寫在定價上。<span class="chip fact">查證事實</span></p>
+    <p><strong>2025–2026，市場的第二句話。</strong>上市一年股價從 21 美元跌到約 11 美元，腰斬。招股書裡就有線索：收購堆出的重債、扣掉 AI 投資與利息後自由現金流為負。<span class="chip fact">查證事實</span>翻譯：市場的完整判詞是兩句——<strong>「資料資產值得溢價」（12.3 倍進場）＋「但槓桿和燒錢會吃掉溢價」（一年腰斬）</strong>。只聽第一句會過度樂觀，只聽第二句會錯過整個趨勢。<span class="chip guess">推測分析</span></p>
+  </div>
+
+  <div class="card" style="margin-top:20px;background:var(--leaf-soft);border-color:#BFDCA0;">
+    <h4>對照組：Ipsos——不拆、不賣、還在賺錢的那一家</h4>
+    <p>巴黎上市的法國公司，與 Nielsen、Kantar 並列全球前三，約 18,000 名員工、年營收 20 多億美元等級，2025 年第一季營收 5.685 億歐元、年增 2%。<span class="chip fact">查證事實</span>它是巨頭中唯一沒被私募基金拆解的——維持獨立上市、全服務模式，甚至一度評估收購 Kantar 的媒體部門。<span class="chip fact">查證事實</span>它證明混合模式仍能活得不錯，但 2% 的成長率也說明了天花板在哪：<strong>不拆，就照服務業定價；市場只為拆出來的純資產付溢價。</strong><span class="chip guess">推測分析</span></p>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 900 320" role="img" aria-label="估值對比長條圖">
+      <g font-family="Noto Sans TC" font-size="14">
+        <!-- bars: base y=260, scale: $10億=28px -->
+        <rect x="120" y="148" width="130" height="112" rx="6" fill="#75807A"/>
+        <text x="185" y="136" text-anchor="middle" font-family="IBM Plex Mono" font-size="18" font-weight="600" fill="#14231C">$40 億</text>
+        <text x="185" y="285" text-anchor="middle" fill="#3C4A42">2019 整家 Kantar</text>
+        <text x="185" y="306" text-anchor="middle" font-size="12" fill="#75807A">研究＋顧問＋媒體＋資料 全包</text>
+        <rect x="390" y="78" width="130" height="182" rx="6" fill="#D9930D"/>
+        <text x="455" y="66" text-anchor="middle" font-family="IBM Plex Mono" font-size="18" font-weight="600" fill="#7A5104">$65 億</text>
+        <text x="455" y="285" text-anchor="middle" fill="#3C4A42">2026 光 Worldpanel 資料部門</text>
+        <text x="455" y="306" text-anchor="middle" font-size="12" fill="#75807A">求售傳聞價（金融時報報導）</text>
+        <rect x="660" y="-6" width="130" height="266" rx="6" fill="#1E4D3F"/>
+        <text x="725" y="40" text-anchor="middle" font-family="IBM Plex Mono" font-size="18" font-weight="600" fill="#fff">$95 億</text>
+        <text x="725" y="285" text-anchor="middle" fill="#3C4A42">2025 NIQ 上市企業價值</text>
+        <text x="725" y="306" text-anchor="middle" font-size="12" fill="#75807A">12.3× EBITDA vs Kantar 2019 的 8.2×</text>
+      </g>
+    </svg>
+    <figcaption>圖 4｜市場的標價尺（EBITDA 倍數＝「一年賺的現金 × 幾倍 = 賣價」）。拆開來的純資料資產，倍數與價碼都高於混著勞務的整包。<span class="chip fact">查證事實</span>翻譯：<strong>勞務不值錢，資產值錢，而且資產單獨賣更貴。</strong></figcaption>
+  </figure>
+
+  <h3>這五筆交易，合起來教了五堂課 <span class="chip guess">推測分析</span></h3>
+  <div class="grid g2">
+    <div class="card"><h4>第一課：賣方教的</h4><p>WPP 和 Nielsen 這種百年級公司主動把研究業務推出門，代表產業內部人自己承認：<strong>研究「服務」的黃金年代結束了</strong>。留下的人不是不想賣，是還沒找到買家。</p></div>
+    <div class="card"><h4>第二課：買方教的</h4><p>接盤的清一色是私募基金（Bain、Advent、KKR、H.I.G.）。PE 只買兩種東西：穩定現金流，和<strong>被錯誤定價的資產</strong>。他們押的是：混合體裡的資料資產被服務業的低倍數拖累了，拆出來就能重新標價。</p></div>
+    <div class="card"><h4>第三課：整合方向教的</h4><p>所有合併都發生在資產端（NIQ＋GfK、Worldpanel＋Numerator），所有出售都發生在勞務端（Kantar Media）。<strong>資產在集中，勞務在流放</strong>——五年來沒有一筆反方向的交易。</p></div>
+    <div class="card"><h4>第四課：價格教的</h4><p>三個數字排成一列就是判決書：混合體 8.2 倍（Kantar 2019）→ 純資料 12.3 倍（NIQ 2025）→ 頂級縱貫資產單獨叫價 65 億、超過當年整家公司（Worldpanel）。<strong>越純的資料，倍數越高。</strong></p></div>
+    <div class="card" style="grid-column:1/-1;"><h4>第五課：股價教的</h4><p>NIQ 腰斬提醒所有人：資產故事不是免死金牌。溢價的前提是資產<strong>乾淨</strong>（低負債）、<strong>能產生現金</strong>（真訂閱、真續約）、<strong>範圍克制</strong>（不用概念膨脹撐估值）。這一課對一間資本額不到五千萬、靠資料授權收現金的台灣公司，其實是好消息——它天生就接近市場想付溢價的那種形狀，缺的只是把資產接上 AI 變現層的那道工序。<span class="chip guess">推測分析</span></p></div>
+  </div>
+
+  <div class="card" style="border-left:4px solid var(--amber);">
+    <h4>誠實的但書：市場不無腦買單 <span class="chip fact">查證事實</span></h4>
+    <p>NIQ 上市一年後股價從 $21 跌到約 $11——腰斬。原因：收購堆出的沉重債務、負的自由現金流。教訓寫給每個講「資料＋AI」故事的人：<strong>市場付溢價給乾淨、能產生現金的資料資產，不付給用債堆出來的概念。</strong></p>
+  </div>
+</section>
+
+<!-- ================= 檔案 04 ================= -->
+<section class="wrap reveal">
+  <div class="file-tag">
+    <svg class="hexnum" viewBox="0 0 44 50"><polygon points="22,2 42,14 42,38 22,48 2,38 2,14" fill="none" stroke="#5FA92C" stroke-width="2"/><text x="22" y="31" text-anchor="middle" font-family="IBM Plex Mono" font-size="15" font-weight="600" fill="#1E4D3F">04</text></svg>
+    <span class="k">檔案 04 · AI 這把剪刀</span>
+  </div>
+  <h2>AI 放在訪談的哪一端？兩家公司，兩條路</h2>
+  <p class="sub">市調的基本動作是「找人來問問題」。AI 可以當<strong>問問題的人</strong>，也可以當<strong>回答問題的人</strong>。走哪條路，是被公司手上的資料形狀決定的。</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h4>🇯🇵 GMO Research &amp; AI：AI 當訪問員 <span class="chip fact">查證事實</span></h4>
+      <p>日本東證上市（3695），GMO 網路集團旗下，本業是「樣本批發商」——經營橫跨亞太 14 市場、7,000 萬會員的受訪者網絡，把「觸及真人」賣給要做調查的公司。2024 年改名加上「& AI」；2025 年 10 月推出 <strong>AI 訪談網絡</strong>：生成式 AI 當訪談主持人，去訪「同意被 AI 訪問的真人」（文字 5.6 萬人、語音 1.95 萬、影像 1.16 萬），省下訪員人力，質化訪談規模化。</p>
+      <p style="margin-top:10px"><strong>注意：受訪的是真人。</strong>它的會員資料多而淺，養不出可信的模擬消費者，所以選了它做得到的那條路。</p>
+    </div>
+    <div class="card" style="background:var(--leaf-soft);border-color:#BFDCA0;">
+      <h4>🇬🇧 Kantar：AI 當受訪者（Digital Twin）<span class="chip fact">查證事實</span></h4>
+      <p>全球最大市調集團之一（與 Nielsen、Ipsos 並列，3.5 萬員工、服務過半數財星 500 強）。它公開押注 <strong>digital twin：用長年累積的 panel 成員態度與行為資料，訓練出「真實消費者的模擬版」</strong>，讓客戶在砸預算之前直接對模擬消費者測試點子。Kantar 明言：差異化不在模型、不在介面，在底層那份橫跨 55 市場、持續更新、完全授權的資料，以及每個輸出能否回溯到真實來源。</p>
+      <p style="margin-top:10px"><strong>它的資料又深又久，所以敢走這條路。</strong></p>
+    </div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 900 430" role="img" aria-label="定位象限圖：橫軸為 AI 放在哪一端，縱軸為資料深度">
+      <!-- axes -->
+      <line x1="450" y1="40" x2="450" y2="390" stroke="#DDE2D8" stroke-width="2"/>
+      <line x1="60" y1="215" x2="840" y2="215" stroke="#DDE2D8" stroke-width="2"/>
+      <g font-family="Noto Sans TC" font-size="13" fill="#75807A">
+        <text x="70" y="230">AI 當訪問員 ←</text>
+        <text x="838" y="230" text-anchor="end">→ AI 當受訪者</text>
+        <text x="450" y="30" text-anchor="middle">資料深（長期追蹤的資產）↑</text>
+        <text x="450" y="415" text-anchor="middle">資料淺（聯絡名單等級）↓</text>
+      </g>
+      <!-- GMO: interviewer + shallow -->
+      <g text-anchor="middle">
+        <circle cx="215" cy="320" r="38" fill="#75807A" opacity=".9"/>
+        <text x="215" y="326" font-family="Noto Sans TC" font-size="15" font-weight="700" fill="#fff">GMO</text>
+        <text x="215" y="378" font-family="Noto Sans TC" font-size="12" fill="#3C4A42">7,000 萬會員，但淺</text>
+      </g>
+      <!-- Kantar: respondent + deep -->
+      <g text-anchor="middle">
+        <circle cx="690" cy="110" r="44" fill="#1E4D3F"/>
+        <text x="690" y="116" font-family="Noto Sans TC" font-size="15" font-weight="700" fill="#fff">Kantar</text>
+        <text x="690" y="172" font-family="Noto Sans TC" font-size="12" fill="#3C4A42">55 市場縱貫 panel → digital twin</text>
+      </g>
+      <!-- EOL: deep, not yet moved right -->
+      <g text-anchor="middle">
+        <circle cx="330" cy="110" r="40" fill="#5FA92C"/>
+        <text x="330" y="104" font-family="Noto Sans TC" font-size="14" font-weight="700" fill="#fff">東方線上</text>
+        <text x="330" y="124" font-family="IBM Plex Mono" font-size="11" fill="#E8F2DC">E-ICP 38y</text>
+      </g>
+      <!-- arrow EOL -> right upper quadrant -->
+      <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#D9930D"/></marker></defs>
+      <path d="M378 110 q120 -34 240 -8" fill="none" stroke="#D9930D" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#arr)"/>
+      <text x="500" y="70" text-anchor="middle" font-family="Noto Serif TC" font-size="17" font-weight="900" fill="#9A6605">E-ICDP：這一步</text>
+      <!-- empty slot label -->
+      <text x="645" y="330" text-anchor="middle" font-family="Noto Sans TC" font-size="13" fill="#9A6605">右上象限在台灣是空的 —— 目前沒有人同時擁有</text>
+      <text x="645" y="352" text-anchor="middle" font-family="Noto Sans TC" font-size="13" fill="#9A6605">「深資料」＋「AI 受訪者方法論」</text>
+    </svg>
+    <figcaption>圖 5｜產業定位圖。<span class="chip guess">推測分析</span>資料淺的做 AI 訪問員，資料深的做 AI 受訪者——你家冰箱裡有什麼菜，決定你煮什麼菜。E-ICP 的資料形狀有資格走 Kantar 的路，而台灣的那個位子還空著。</figcaption>
+  </figure>
+
+  <div class="grid g2">
+    <div class="card"><div class="stat">71%<small>研究者認為三年內「AI 生成的回答」將占資料蒐集過半（Qualtrics 調查 14 國 3,000+ 從業者）<span class="chip fact">查證事實</span></small></div></div>
+    <div class="card"><div class="stat">74%<small>的公司至今還沒從 AI 做出實際價值——因為有 AI、沒資產，站在剪刀錯的那一邊 <span class="chip guess">推測分析</span></small></div></div>
+  </div>
+</section>
+
+<!-- ================= 檔案 05 ================= -->
+<section class="wrap reveal">
+  <div class="file-tag">
+    <svg class="hexnum" viewBox="0 0 44 50"><polygon points="22,2 42,14 42,38 22,48 2,38 2,14" fill="none" stroke="#5FA92C" stroke-width="2"/><text x="22" y="31" text-anchor="middle" font-family="IBM Plex Mono" font-size="15" font-weight="600" fill="#1E4D3F">05</text></svg>
+    <span class="k">檔案 05 · 驗收標準</span>
+  </div>
+  <h2>模擬消費者「像不像人」？Kantar 的四道關卡</h2>
+  <p class="sub">Kantar 內部驗證框架（2026.07 由其全球分析與 AI 主管公開發表）：四關全過，模擬消費者的答案才能當情報，否則只是「包裝專業的幻覺」。這套標準目前<strong>還不是產業標準</strong>——先做的人就是定標準的人。<span class="chip fact">查證事實</span></p>
+
+  <div class="grid g2">
+    <div class="card"><h4>① Accuracy 準確</h4><p>分身的個別答案，對照真人對同一題的實際回答。<br><span style="color:#3B7213">↳ 對應方法：以 E-ICP 真實作答為標準答案做個體層級比對。</span></p></div>
+    <div class="card"><h4>② Consistency 一致</h4><p>同一題問很多次，答案的意義必須穩定，不能今天一個人格明天另一個。<br><span style="color:#3B7213">↳ 對應方法：persona 漂移檢測——跨提示詞、跨輪次的穩定性測試。</span></p></div>
+    <div class="card"><h4>③ Signal Strength 群體訊號</h4><p>一群分身的答案分布，要跟真實調查樣本的群體型態對得上。<br><span style="color:#3B7213">↳ 對應方法：分布對齊（KDE＋最適運輸），讓 persona 群體貼近台灣母體。</span></p></div>
+    <div class="card" style="background:var(--leaf-soft);border-color:#BFDCA0;"><h4>④ Say-Do Gap 言行落差</h4><p>問真人「早上會喝酒嗎」，多數人反射性說不會——即使婚禮上會喝。分身沒有這種社交濾鏡，「說的」和「做的」必須分開驗。<br><strong style="color:#1E4D3F">↳ 這一關，東方線上喊了 38 年——它叫「知行合一」，而且問卷（說的）＋電子發票（做的）都在它手上。Kantar 的架構裡沒有這種行為資料可以驗，台灣反而佔優。</strong></p></div>
+  </div>
+
+  <p class="prose" style="margin-top:24px"><span class="chip guess">推測分析</span>四道關卡，E-ICP 的資產組合＋persona 對齊方法論可以逐一回應，而第四關甚至有結構性優勢。這不是巧合——因為 E-ICP 的六面體本來就是一張「完整消費者」的規格書：是哪些人、想什麼、興趣嗜好、去哪裡、看什麼媒體、買什麼。要造一個數位分身，需要的欄位就是這六格，而這張表已經連續填了 38 年。</p>
+</section>
+
+<!-- ================= 檔案 06 ================= -->
+<section class="wrap reveal">
+  <div class="file-tag">
+    <svg class="hexnum" viewBox="0 0 44 50"><polygon points="22,2 42,14 42,38 22,48 2,38 2,14" fill="none" stroke="#D9930D" stroke-width="2"/><text x="22" y="31" text-anchor="middle" font-family="IBM Plex Mono" font-size="15" font-weight="600" fill="#9A6605">06</text></svg>
+    <span class="k">檔案 06 · 綜合推論</span>
+  </div>
+  <h2>E-ICDP：在 E-ICP 中間，加一個 D</h2>
+  <p class="sub">Eastern Integrated Consumer <strong style="color:var(--amber)">Digital</strong> Profile → <strong>Digital Persona</strong>。不是取代 38 年的招牌，是替它開下一章。</p>
+
+  <figure>
+    <svg viewBox="0 0 900 300" role="img" aria-label="E-ICDP 資料流：E-ICP、發票、輿情三種資料校準出數位分身">
+      <!-- three sources -->
+      <g font-family="Noto Sans TC" font-size="14" font-weight="700" text-anchor="middle">
+        <rect x="40" y="40" width="180" height="64" rx="10" fill="#5FA92C"/><text x="130" y="68" fill="#fff">E-ICP 問卷</text><text x="130" y="90" font-size="12" font-weight="400" fill="#E8F2DC">態度＝說的（38 年）</text>
+        <rect x="40" y="122" width="180" height="64" rx="10" fill="#3E7A2E"/><text x="130" y="150" fill="#fff">電子發票</text><text x="130" y="172" font-size="12" font-weight="400" fill="#DCEFCB">行為＝做的</text>
+        <rect x="40" y="204" width="180" height="64" rx="10" fill="#2C5F2D"/><text x="130" y="232" fill="#fff">社群輿情</text><text x="130" y="254" font-size="12" font-weight="400" fill="#DCEFCB">語境＝怎麼說</text>
+      </g>
+      <!-- method box -->
+      <g stroke="#75807A" stroke-width="2" fill="none">
+        <path d="M220 72 q70 0 100 60"/><path d="M220 154 h100"/><path d="M220 236 q70 0 100 -60"/>
+      </g>
+      <rect x="330" y="104" width="220" height="100" rx="12" fill="#fff" stroke="#1E4D3F" stroke-width="2.5"/>
+      <text x="440" y="140" text-anchor="middle" font-family="Noto Serif TC" font-size="17" font-weight="900" fill="#1E4D3F">Persona 方法論</text>
+      <text x="440" y="166" text-anchor="middle" font-family="Noto Sans TC" font-size="12.5" fill="#3C4A42">分布對齊・漂移檢測</text>
+      <text x="440" y="188" text-anchor="middle" font-family="Noto Sans TC" font-size="12.5" fill="#3C4A42">四維驗證・可追溯</text>
+      <path d="M550 154 h80" stroke="#D9930D" stroke-width="4" marker-end="url(#arr2)"/>
+      <defs><marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#D9930D"/></marker></defs>
+      <!-- persona output: hexagon person -->
+      <g text-anchor="middle">
+        <polygon points="740,58 806,96 806,196 740,234 674,196 674,96" fill="none" stroke="#D9930D" stroke-width="3.5" stroke-dasharray="10 6"/>
+        <circle cx="740" cy="122" r="21" fill="#D9930D"/>
+        <path d="M705 182 q35 -42 70 0" fill="none" stroke="#D9930D" stroke-width="6" stroke-linecap="round"/>
+        <text x="740" y="264" font-family="Noto Serif TC" font-size="17" font-weight="900" fill="#9A6605">E-ICDP 數位分身</text>
+        <text x="740" y="287" font-family="Noto Sans TC" font-size="12" fill="#75807A">可對話・可驗證・可回溯的台灣消費者</text>
+      </g>
+    </svg>
+    <figcaption>圖 6｜E-ICDP 的構造：三種既有資料資產（說的／做的／怎麼說）＋ persona 校準方法論 → 一個經過四維驗證的模擬台灣消費者。客戶不再讀交叉表，而是直接問它：「這罐飲料漲十塊，你還買嗎？」</figcaption>
+  </figure>
+
+  <div class="dark">
+    <h3>為什麼是現在？三個時鐘都在走 <span class="chip guess">推測分析</span></h3>
+    <p><strong>① 方向的時鐘</strong>——Kantar 已公開押注 digital twin，並把勝負手定義為「誰握有長期第一手資料」；台灣符合條件的資料只有一份。<br>
+    <strong>② 價格的時鐘</strong>——市場連續五年為「縱貫資料資產」付溢價（Worldpanel 單獨求售價 > 七年前整家 Kantar），資產重定價的窗口是開的。<br>
+    <strong>③ 競爭的時鐘</strong>——GMO 的 AI 訪談網絡要推向全亞太；東方快線的日方集團 Macromill 已把合成資料列為主要經營風險。上游在進攻、盟友在防守——如果等別人先做出「台灣 AI 消費者」，E-ICP 就從獨家門票變成過時資產。</p>
+    <p style="margin-top:18px;border-top:1px solid rgba(255,255,255,.15);padding-top:18px"><strong>命名的正當性：</strong>Kantar 的 twin 用「同一批人追很多年」的個體資料，做的是<em>個人分身</em>；E-ICP 是「每年重抽、代表母體」的調查，做的是<em>某類人的代表</em>——後者正是 persona 的定義。所以不叫 E-ICDT（twin），叫 <strong>E-ICDP（persona）</strong>：連名字都劃清了與國際大廠的產品區隔。</p>
+    <p style="margin-top:18px;border-top:1px solid rgba(255,255,255,.15);padding-top:18px"><strong>合理的起手式（無論誰來做）：</strong>參考 Kantar 文中被點名稱讚的做法——只鎖定<strong>兩個</strong>可預先驗證的使用案例：(1) 以 E-ICP 邊際分布對齊的 persona 群體，能否重現真實題組的作答分布；(2) 用發票行為資料驗證 Say-Do 落差。其餘明文列為「不做」。這樣的成果同時是一篇方法論研究（台灣版 population-level fidelity 驗證，文獻目前是空位），也是「縱貫資料能校準 AI 消費者」的產品級證據。</p>
+  </div>
+
+  <div class="caveat">
+    <h3>⚠ 查核備註：本文的方法限制</h3>
+    <ul>
+      <li><strong>Worldpanel 的 $65 億是「求售傳聞價」</strong>（金融時報報導），交易未必按此價成交。</li>
+      <li><strong>NIQ 股價上市後腰斬</strong>——「資料＋AI」的故事若配上高負債與負現金流，市場照樣打折。資產故事需要真實現金流與克制的範圍。</li>
+      <li><strong>Kantar 四維框架出自其主管的 Forbes 署名觀點稿</strong>，帶行銷成分，實際執行嚴謹度無法外部驗證。本文的定位是「Kantar 公開宣示的框架」，而非「已證明」。</li>
+      <li><strong>蘇湘婷的談話發表於 2023 年前後</strong>（E-ICP 35 週年專訪），當時脈絡下的「視覺化」多半指儀表板。本文將其連結到 digital persona 屬延伸解讀，不代表當事人對 AI 應用的表態；東方線上是否已有相關內部計畫，外部無從得知。</li>
+      <li><strong>E-ICP 是年度重複抽樣調查，非個體長期追蹤</strong>——適合做「母體代表」（persona），不適合做「個人分身」（twin）。其樣本設計細節以官方說明為準。</li>
+      <li>學界研究顯示：合成受訪者在部分題型與<strong>少數群體、邊緣情境</strong>上表現不穩——任何驗證研究都應把「哪些群體重現得好、哪些不行」列為研究問題。</li>
+    </ul>
+  </div>
+
+  <ol class="sources">
+    <strong style="color:var(--ink)">主要資料來源</strong>
+    <li>東方線上公司資訊：《天下》E-ICP 35 週年專訪、台灣公司登記資料（統編 70570643）、官網 isurvey.com.tw</li>
+    <li>GMO Research &amp; AI：官方新聞稿〈AI Interview-Optimized Respondent Network〉（2025.10）、Yahoo Finance 3695.T、MrWeb Daily Research News</li>
+    <li>Kantar digital twin：Cynthia Vega, "Digital Twins: Decision Intelligence Reimagined", Forbes Technology Council（2026.07.07）；Kantar 官方〈Synthetic Data: The Real Deal?〉</li>
+    <li>交易與估值：WPP／Bain Capital 官方新聞稿（2019）、Reuters／IFR NIQ IPO 報導（2025.07）、金融時報 Worldpanel 求售報導（轉引）、H.I.G. 收購 Kantar Media（2025.01）</li>
+    <li>產業規模：ESOMAR Global Market Research 2024／2025（洞察產業 $142B→$153B）</li>
+    <li>合成受訪者研究：Qualtrics 14 國研究者調查（71%）；Twin-2K-500（Marketing Science）；哥倫比亞大學 digital twin mega-study（2025.11）；PyMC Labs SSR 研究（57 調查、9,300 人）</li>
+  </ol>
+</section>
+
+<footer class="wrap">
+  E-ICDP RESEARCH BRIEF · 2026.07 · 事實與推測分開標示 · 產業觀察筆記，非投資建議，與文中公司均無利益關係
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
